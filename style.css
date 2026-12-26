@@ -30,3 +30,7 @@ footer.mako-window{font-size:.6em;line-height:1.2;color:#b4b8d0}
 .stat-val{font-size:.8em}
 @media(max-width:520px){.about-card{grid-template-columns:1fr;justify-items:center}.about-stats{width:100%}}
 @media(max-width:520px){.topnav{gap:6px 2.5rem;font-size:19px}}
+.sfx-toggle{margin-left:auto;font-size:.7em;color:var(--mako-ink-label);cursor:pointer}
+.sfx-toggle::before{display:none}
+.topnav{padding-right:1rem}
+@media(max-width:520px){.sfx-toggle{margin-left:0}}
