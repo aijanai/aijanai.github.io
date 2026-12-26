@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About · Alberto Massidda</title>
-<meta name="description" content="Alberto Massidda: performance engineering per l'inferenza di LLM.">
+<meta name="description" content="Alberto Massidda: performance engineering for LLM inference.">
 <link rel="stylesheet" href="assets/materia/mako.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,24 +12,45 @@
 <main class="stage">
 
 <header class="mako-window mako-window--compact">
-  <nav class="mako-list mako-list--horizontal topnav" aria-label="Sezioni"><a class="mako-list-item" href="index.html">Home</a><a class="mako-list-item" href="projects.html">Projects</a><a class="mako-list-item" href="about.html" data-selected aria-current="page">About</a></nav>
+  <nav class="mako-list mako-list--horizontal topnav" aria-label="Sections"><a class="mako-list-item" href="index.html">Home</a><a class="mako-list-item" href="projects.html">Projects</a><a class="mako-list-item" href="about.html" data-selected aria-current="page">About</a></nav>
 </header>
 
-<section class="mako-window hero">
+<section class="mako-window">
   <span class="mako-label sec">ABOUT</span>
-  <p class="copy">Sono Alberto Massidda, performance engineer. Lavoro sull'inferenza di LLM: misurare con rigore, trovare dove si perde tempo e toglierlo.</p>
-  <p class="copy">Mi interessano vLLM e SGLang, il profiling con Nsight Systems, i trasporti NCCL/UCX/RDMA, il prefill/decode disaggregato e SLURM.</p>
+  <div class="about-card">
+    <div class="mako-portrait about-photo"><img src="assets/avatar.jpg" alt="Alberto Massidda" width="256" height="256"></div>
+    <div class="about-stats">
+      <div class="mako-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="ML">
+        <div class="mako-gauge-header"><span class="mako-label">ML</span><span class="mako-label--regular stat-val">65</span></div>
+        <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--hp" style="width:65%"></div></div>
+      </div>
+      <div class="mako-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-label="SWE">
+        <div class="mako-gauge-header"><span class="mako-label">SWE</span><span class="mako-label--regular stat-val">70</span></div>
+        <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--mp" style="width:70%"></div></div>
+      </div>
+      <div class="mako-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-label="PE">
+        <div class="mako-gauge-header"><span class="mako-label">PE</span><span class="mako-label--regular stat-val">85</span></div>
+        <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--atb" style="width:85%"></div></div>
+      </div>
+      <div class="mako-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" aria-label="HEAVY METAL">
+        <div class="mako-gauge-header"><span class="mako-label">HEAVY METAL</span><span class="mako-label--regular stat-val">99</span></div>
+        <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--limit" style="width:99%"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="copy">I am Alberto Massidda, a performance engineer. I work on LLM inference: measure rigorously, find where time is lost, and remove it.</p>
+  <p class="copy">I am interested in vLLM and SGLang, profiling with Nsight Systems, NCCL/UCX/RDMA transports, disaggregated prefill/decode and SLURM.</p>
 </section>
 
 <section class="mako-window">
-  <span class="mako-label sec">CONTATTI</span>
-  <nav class="mako-list" aria-label="Contatti">
+  <span class="mako-label sec">CONTACT</span>
+  <nav class="mako-list" aria-label="Contact">
     <a class="mako-list-item" href="https://github.com/aijanai">GitHub</a>
   </nav>
 </section>
 
 <footer class="mako-window mako-window--compact">
-  © 2026 Alberto Massidda. UI: <a href="https://github.com/bruceblay/materia-ui">materia-ui</a> (MIT), fan-made, non ufficiale; <em>Final Fantasy VII</em> è un marchio di Square Enix. Font Reactor7 di Caveras, <a href="assets/materia/fonts/Reactor7-LICENSE.txt">CC BY-NC-SA 3.0</a>.
+  © 2026 Alberto Massidda. UI: <a href="https://github.com/bruceblay/materia-ui">materia-ui</a> (MIT), unofficial fan-made; <em>Final Fantasy VII</em> is a trademark of Square Enix. Reactor7 font by Caveras, <a href="assets/materia/fonts/Reactor7-LICENSE.txt">CC BY-NC-SA 3.0</a>.
 </footer>
 
 </main>

@@ -23,3 +23,10 @@ footer a{color:#b4b8d0;text-decoration:underline!important}
 .news p{font-size:.85em;line-height:1.15}
 .stage .copy a{text-decoration:underline}
 footer.mako-window{font-size:.6em;line-height:1.2;color:#b4b8d0}
+.about-card{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-bottom:12px}
+.mako-portrait.about-photo{width:150px;height:150px}
+.about-photo img{image-rendering:auto}
+.about-stats{display:flex;flex-direction:column;gap:8px}
+.stat-val{font-size:.8em}
+@media(max-width:520px){.about-card{grid-template-columns:1fr;justify-items:center}.about-stats{width:100%}}
+@media(max-width:520px){.topnav{gap:6px 2.5rem;font-size:19px}}
