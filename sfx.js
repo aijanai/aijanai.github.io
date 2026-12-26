@@ -1,5 +1,5 @@
 /* Menu sound effects (Web Audio). Hover/focus = cursor blip, click = confirm.
-   State is stored in localStorage ("sfx" = "off" disables) and toggled from the nav button. */
+   Off by default: the nav button turns it on (that click also unlocks audio); the choice is kept in localStorage. */
 (function () {
   var NAMES = ["cursor", "confirm", "toggleOn", "toggleOff"];
   var VOLUME = 0.38;
@@ -7,7 +7,7 @@
   var KEY = "sfx";
   var ctx = null, buffers = {}, lastCursor = 0, lastTarget = null;
 
-  function enabled() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
+  function enabled() { try { return localStorage.getItem(KEY) === "on"; } catch (e) { return false; } }
   function store(on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {} }
 
   function context() {
