@@ -15,6 +15,7 @@
     var C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
     try { ctx = new C(); } catch (e) { return null; }
+    ctx.onstatechange = refreshLabel;
     NAMES.forEach(function (n) {
       fetch("assets/sfx/" + n + ".mp3").then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { return ctx.decodeAudioData(b); })
@@ -26,7 +27,17 @@
   function play(name) {
     if (!enabled()) return;
     var c = context();
-    if (!c || c.state !== "running" || !buffers[name]) return;
+    if (!c) return;
+    if (c.state !== "running") {
+      // Hover blips are never queued on a suspended context; actions resume it first.
+      if (name !== "cursor") c.resume().then(function () { if (enabled()) start(c, name); }).catch(function () {});
+      return;
+    }
+    start(c, name);
+  }
+
+  function start(c, name) {
+    if (c.state !== "running" || !buffers[name]) return;
     var src = c.createBufferSource(), gain = c.createGain();
     gain.gain.value = VOLUME;
     src.buffer = buffers[name];
@@ -57,8 +68,13 @@
 
   function label(btn) {
     var on = enabled();
-    btn.textContent = "SFX: " + (on ? "ON" : "OFF");
+    var waiting = on && (!ctx || ctx.state !== "running");
+    btn.textContent = "SFX: " + (on ? (waiting ? "ON (click)" : "ON") : "OFF");
     btn.setAttribute("aria-pressed", String(on));
+  }
+  function refreshLabel() {
+    var btn = document.getElementById("sfx-toggle");
+    if (btn) label(btn);
   }
 
   document.addEventListener("click", function (e) {
@@ -74,15 +90,19 @@
     var a = el.closest("a[href]");
     var plain = a && !e.defaultPrevented && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !a.target;
     play("confirm");
-    if (plain && enabled() && ctx && ctx.state === "running" && buffers.confirm) {
+    if (plain && !window.softNav && enabled() && ctx && ctx.state === "running" && buffers.confirm) {
       // Let the confirm sound be heard before the page unloads.
       e.preventDefault();
       setTimeout(function () { location.href = a.href; }, 160);
     }
   });
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function refresh() {
     var btn = document.getElementById("sfx-toggle");
     if (btn) label(btn);
-  });
+    lastTarget = null;
+    lastCursor = performance.now() + 150; // no blip for the item that lands under the pointer
+  }
+  window.sfxRefresh = refresh;
+  document.addEventListener("DOMContentLoaded", function () { context(); refresh(); });
 })();
